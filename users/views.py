@@ -32,6 +32,14 @@ class RegisterAPI(generics.CreateAPIView):
     serializer_class = RegisterSerializer
 
 
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from django.contrib.auth import authenticate, login
+from rest_framework.permissions import AllowAny
+from .serializers import LoginSerializer
+
+
 class LoginAPI(APIView):
     permission_classes = (AllowAny,)
 
@@ -39,15 +47,22 @@ class LoginAPI(APIView):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        user = authenticate(
-            email=serializer.data['email'],
-            password=serializer.data['password']
-        )
+        username = serializer.validated_data.get('username')
+        password = serializer.validated_data.get('password')
+
+        user = authenticate(username=username, password=password)
 
         if user is not None:
             login(request, user)
-            return Response({'message': 'Login successful'}, status=status.HTTP_200_OK)
-        return Response({'message': 'Login failed'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                {'message': 'Login successful'},
+                status=status.HTTP_200_OK
+            )
+        return Response(
+            {'message': 'Login failed'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
 
 
 class UserProfileAPI(generics.RetrieveAPIView):
