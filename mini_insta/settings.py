@@ -39,10 +39,14 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+<<<<<<< HEAD
     'rest_framework_simplejwt',
     'drf_spectacular',
     'drf_spectacular_sidecar',
 
+=======
+    'rest_framework_simplejwt'
+>>>>>>> 85cd5dede961d0bcb62aa33f6460fcc799fcf669
     'users.apps.UsersConfig',
     'posts.apps.PostsConfig',
 
